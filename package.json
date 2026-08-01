@@ -1,0 +1,34 @@
+{
+  "name": "tsutsuki",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "check:types": "tsc --noEmit",
+    "db:local": "wrangler d1 execute tsutsuki-db --local --file=./migrations/0001_init.sql",
+    "db:remote": "wrangler d1 execute tsutsuki-db --remote --file=./migrations/0001_init.sql",
+    "deploy": "vite build && wrangler deploy"
+  },
+  "dependencies": {
+    "@flue/runtime": "2.0.1",
+    "agents": "^0.20.1",
+    "hono": "^4.7.0",
+    "valibot": "^1.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.39.2",
+    "@cloudflare/workers-types": "^5.20260721.1",
+    "@flue/cli": "2.0.1",
+    "@flue/vite": "2.0.1",
+    "typescript": "^5.9.0",
+    "vite": "^8.0.14",
+    "wrangler": "^4.113.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
+  }
+}

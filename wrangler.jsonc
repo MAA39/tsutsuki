@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "tsutsuki",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // エージェントを1つ足すたびに、この配列にもタグを1つ足す。
+  // クラス名はエージェント関数名から決まる: Tsutsuki -> FlueTsutsukiAgent
+  "migrations": [
+    {
+      "tag": "flue-class-FlueTsutsukiAgent",
+      "new_sqlite_classes": ["FlueTsutsukiAgent"]
+    }
+  ],
+
+  // モデルはWorkers AIバインディング経由で呼ぶ。外部APIキーが要らない。
+  "ai": { "binding": "AI" },
+
+  // 仕様と所見の保存先。エージェントの永続状態(DO SQLite)とは分けている。
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tsutsuki-db",
+      "database_id": "REPLACE_AFTER_wrangler_d1_create_tsutsuki_db"
+    }
+  ],
+
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.wrangler/
+# Flueのビルド生成物。絶対パスを含むためコミットしない
+.flue-vite/
+.flue-vite.wrangler.jsonc
+.env
+.dev.vars
